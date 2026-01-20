@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Carrito | Entregable 2</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1 class="title">Mini Tienda (Simulador con DOM + Eventos)</h1>
+      <p class="subtitle">Entrega 2 • JavaScript + HTML + CSS • LocalStorage</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+
+    <section class="card" aria-label="Productos">
+      <div class="card__head">
+        <h2>Productos</h2>
+        <div class="filters">
+          <label class="field">
+            <span>Buscar</span>
+            <input id="searchInput" type="search" placeholder="Ej: remera" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Ordenar</span>
+            <select id="sortSelect">
+              <option value="default">Recomendado</option>
+              <option value="priceAsc">Precio: menor a mayor</option>
+              <option value="priceDesc">Precio: mayor a menor</option>
+              <option value="nameAsc">Nombre: A-Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <div id="productsGrid" class="products" aria-label="Listado de productos"></div>
+    </section>
+
+    <aside class="card" aria-label="Carrito">
+      <div class="card__head">
+        <h2>Carrito</h2>
+        <span id="cartCount" class="badge">0</span>
+      </div>
+
+      <div id="cartEmpty" class="empty">
+        <p>Tu carrito está vacío.</p>
+        <p class="muted">Agregá productos desde la lista.</p>
+      </div>
+
+      <ul id="cartList" class="cart"></ul>
+
+      <div class="cart__footer">
+        <div class="totals">
+          <span>Total:</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <div class="actions">
+          <button id="clearCartBtn" class="btn btn--ghost" type="button">Vaciar</button>
+          <button id="checkoutBtn" class="btn" type="button">Finalizar compra</button>
+        </div>
+        <p class="muted small">* La compra es un simulador (sin pasarela real).</p>
+      </div>
+    </aside>
+
+    <section class="card" aria-label="Agregar producto">
+      <div class="card__head">
+        <h2>Agregar producto (usuario)</h2>
+        <p class="muted">Lo que agregues queda guardado en LocalStorage.</p>
+      </div>
+
+      <form id="addProductForm" class="form">
+        <label class="field">
+          <span>Nombre</span>
+          <input id="nameInput" type="text" minlength="2" maxlength="30" required />
+        </label>
+
+        <label class="field">
+          <span>Precio (ARS)</span>
+          <input id="priceInput" type="number" min="1" step="1" required />
+        </label>
+
+        <label class="field">
+          <span>Categoría</span>
+          <select id="categoryInput" required>
+            <option value="Indumentaria">Indumentaria</option>
+            <option value="Accesorios">Accesorios</option>
+            <option value="Equipamiento">Equipamiento</option>
+          </select>
+        </label>
+
+        <button class="btn" type="submit">Guardar producto</button>
+        <button id="resetProductsBtn" class="btn btn--ghost" type="button">Restaurar catálogo inicial</button>
+      </form>
+    </section>
+
+    <section class="card" aria-label="Historial">
+      <div class="card__head">
+        <h2>Historial</h2>
+        <p class="muted">Últimas acciones del usuario (sin consola).</p>
+      </div>
+
+      <ol id="historyList" class="history" aria-label="Lista de historial"></ol>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="muted">Coderhouse • JavaScript • Entregable 2</p>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h3 id="modalTitle">Mensaje</h3>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__footer">
+        <button class="btn" id="modalOkBtn" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
